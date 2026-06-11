@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.preview/
+public/brand/techbbq-brand-kit.zip
+shots/
+scripts/shots.mjs

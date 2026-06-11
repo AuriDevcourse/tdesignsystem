@@ -1,0 +1,70 @@
+/* TechBBQ Design System — Tailwind v4 theme block
+ * Paste into your project's globals.css (after `@import "tailwindcss";`).
+ * Gives you utilities like: bg-surface, text-ink, bg-red, rounded-lg, etc.
+ * Stack: Tailwind v4 + shadcn (@theme inline pattern).
+ */
+
+@theme inline {
+  /* Brand */
+  --color-red: #CE0F2E;          /* primary TechBBQ red */
+  --color-red-deep: #5E101A;     /* pressed/hover on red */
+  --color-red-orange: #FF2600;
+  --color-orange: #FA7000;
+  --color-orange-dark: #D74A01;
+  --color-amber: #FD9D04;
+  --color-purple: #8A38F5;
+
+  /* Status accents (from Home page) */
+  --color-success: #00C11A;   /* green — positive/live */
+  --color-teal: #10C8A7;      /* teal — secondary accent */
+
+  /* Neutrals */
+  --color-surface: #F2F2F2;      /* default light background */
+  --color-surface-alt: #F6F6F6;
+  --color-surface-sunken: #ECECEC; /* slightly darker section/border tone */
+  --color-ink: #0D0D0D;          /* primary text */
+  --color-ink-900: #131313;
+  --color-ink-800: #191919;
+  --color-gray-700: #444444;
+  --color-gray-600: #5A5A5A;
+  --color-gray-550: #6E6E6E;
+  --color-gray-500: #818083;
+  --color-gray-300: #ABABAB;
+  --color-gray-200: #D9D9D9;     /* borders / dividers */
+
+  /* Radius scale (default = lg / 12px) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  /* pill: use rounded-full */
+
+  /* Typography — Onest for headings, Inter for body.
+   * var(--font-onest/inter) is set by next/font (fonts.ts); the quoted
+   * name is the fallback when loaded via a plain <link> (Google Fonts). */
+  --font-heading: var(--font-onest, "Onest"), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Apply defaults: body in Inter, headings in Onest.
+ * (utilities: font-heading / font-body via @theme above) */
+body { font-family: var(--font-body); }
+h1, h2, h3, h4, h5, h6, .font-heading { font-family: var(--font-heading); }
+
+/* Signature brand gradient — warm orange -> red, ~120deg diagonal.
+ * Used on hero accents, highlight shapes, CTAs.
+ *   <div class="bg-tbbq-gradient"> or text via .text-tbbq-gradient */
+.bg-tbbq-gradient {
+  background-image: linear-gradient(120deg, #FA7000 0%, #FF2600 45%, #CE0F2E 100%);
+}
+.text-tbbq-gradient {
+  background-image: linear-gradient(120deg, #FA7000 0%, #FF2600 45%, #CE0F2E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Responsive breakpoints (from Figma page frames)
+ *   mobile  = 360px design width
+ *   desktop = 1440px design width  (content max ~1200–1280)
+ * In Tailwind, default `sm/md/lg/xl` already cover this; design to 360 first. */

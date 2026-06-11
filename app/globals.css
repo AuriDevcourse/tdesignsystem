@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ============================================================
+   TechBBQ Design System — tokens
+   Onest (headings) + Inter (body), warm orange->red brand gradient
+   ============================================================ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand */
+  --color-red: #ce0f2e;
+  --color-red-deep: #5e101a;
+  --color-red-orange: #ff2600;
+  --color-orange: #fa7000;
+  --color-orange-dark: #d74a01;
+  --color-amber: #fd9d04;
+
+  /* Dark theme semantic tokens (TechBBQ runs dark) */
+  --color-background: #0d0d0d;   /* page */
+  --color-card: #131313;         /* default card / panel */
+  --color-card-2: #191919;       /* raised / hover */
+  --color-foreground: #f2f2f2;   /* primary text */
+  --color-muted: #9a9a9c;        /* secondary text (≈ white @ 55%) */
+  --color-border: #2a2a2a;       /* hairline borders */
+
+  /* Functional status accents — dots & badges ONLY, never decorative */
+  --color-success: #00c11a;      /* live / open */
+  --color-teal: #10c8a7;         /* secondary tag accent */
+
+  /* Light accents (white pills, text on color) */
+  --color-surface: #f2f2f2;
+  --color-surface-alt: #f6f6f6;
+  --color-surface-sunken: #ececec;
+  --color-ink: #0d0d0d;
+  --color-ink-900: #131313;
+  --color-ink-800: #191919;
+  --color-gray-700: #444444;
+  --color-gray-600: #5a5a5a;
+  --color-gray-550: #6e6e6e;
+  --color-gray-500: #818083;
+  --color-gray-300: #ababab;
+  --color-gray-200: #d9d9d9;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+
+  /* Type */
+  --font-heading: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Signature brand gradient — warm orange -> red, ~120deg */
+.bg-tbbq-gradient {
+  background-image: linear-gradient(120deg, #fa7000 0%, #ff2600 45%, #ce0f2e 100%);
+}
+.text-tbbq-gradient {
+  background-image: linear-gradient(120deg, #fa7000 0%, #ff2600 45%, #ce0f2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Full-bleed container — content hugs the edges (~90% width). */
+.wrap {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 2200px;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+
+/* ============================================================
+   TechBBQ animated gradient backdrop — the official backgrounds, alive.
+   Two blurred #FA7000 -> #CE0F2E orbs (the exact stops from the brand
+   SVGs, 55% opacity) drift slowly on near-black. mix-blend screen makes
+   them glow brighter and melt together wherever they overlap, like the
+   gradient elements. CSS-only; reduced-motion freezes it globally.
+   ============================================================ */
+@keyframes tbbq-orb-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(38%, -26%, 0) scale(1.28); }
+}
+@keyframes tbbq-orb-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(-34%, 22%, 0) scale(0.82); }
+}
+
+.orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+.orbs__orb {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(250, 112, 0, 0.55) 19%,
+    rgba(206, 15, 46, 0.55) 70%,
+    rgba(206, 15, 46, 0) 100%
+  );
+  filter: blur(40px);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.orbs__orb--a {
+  width: 74%;
+  min-width: 420px;
+  left: -12%;
+  bottom: -42%;
+  animation: tbbq-orb-a 16s ease-in-out infinite;
+}
+.orbs__orb--b {
+  width: 58%;
+  min-width: 340px;
+  left: 26%;
+  bottom: -4%;
+  animation: tbbq-orb-b 22s ease-in-out infinite;
+}
+/* Subtle: a dim corner glow for content-heavy surfaces */
+.orbs--subtle .orbs__orb {
+  opacity: 0.45;
+}
+.orbs--subtle .orbs__orb--a {
+  left: auto;
+  right: -22%;
+  bottom: -45%;
+}
+.orbs--subtle .orbs__orb--b {
+  left: auto;
+  right: -2%;
+  bottom: -28%;
+  width: 36%;
+}
+
+/* Top announcement marquee */
+@keyframes tbbq-marquee {
+  to { transform: translateX(-100%); }
+}
+.animate-marquee {
+  animation: tbbq-marquee 40s linear infinite;
+}
+
+/* Honor reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }
