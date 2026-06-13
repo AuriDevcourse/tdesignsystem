@@ -108,8 +108,8 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    rgba(250, 112, 0, 0.55) 19%,
-    rgba(206, 15, 46, 0.55) 70%,
+    rgba(250, 112, 0, 0.85) 19%,
+    rgba(206, 15, 46, 0.85) 70%,
     rgba(206, 15, 46, 0) 100%
   );
   filter: blur(40px);

@@ -1,7 +1,8 @@
-import { Flame, Users, Sparkles, ArrowUpRight, Download } from "lucide-react";
+import { Flame, Users, Sparkles, ArrowUpRight, Download, FileJson, FileCode2 } from "lucide-react";
 import { SiteNav } from "@/components/site/site-nav";
 import { Section, ColorBand } from "@/components/brand/primitives";
 import { OrbBackdrop } from "@/components/brand/orb-backdrop";
+import { BackgroundCreator } from "@/components/brand/background-creator";
 import { Ideas } from "@/components/brand/ideas";
 import { ComponentShowcase } from "@/components/brand/showcase";
 import { Voice } from "@/components/brand/voice";
@@ -12,21 +13,21 @@ import { Button } from "@/components/ui/button";
 /* ---------- data ---------- */
 
 const BRAND_COLORS = [
-  { name: "amber", hex: "#FD9D04", use: "Highlight, energy.", dark: true },
-  { name: "orange", hex: "#FA7000", use: "Gradient start, warm accent.", dark: true },
-  { name: "orange-dark", hex: "#D74A01", use: "Deep warm accent." },
-  { name: "red-orange", hex: "#FF2600", use: "Gradient mid-tone." },
-  { name: "red", hex: "#CE0F2E", use: "Primary. CTAs, accents, focus rings." },
-  { name: "red-deep", hex: "#5E101A", use: "Pressed / hover on red." },
+  { name: "spark", hex: "#FD9D04", use: "Highlight · the first spark of an idea.", dark: true },
+  { name: "ignite", hex: "#FA7000", use: "Gradient start · ideas catching fire.", dark: true },
+  { name: "ember", hex: "#D74A01", use: "Deep warm accent · the steady burn." },
+  { name: "launch", hex: "#FF2600", use: "Gradient mid-tone · full thrust." },
+  { name: "founder-red", hex: "#CE0F2E", use: "Primary · CTAs, accents, focus rings." },
+  { name: "grit", hex: "#5E101A", use: "Pressed / hover on red · heads-down work." },
 ];
 
 const NEUTRALS = [
-  { name: "foreground", hex: "#F2F2F2", use: "Primary text.", dark: true },
-  { name: "muted", hex: "#9A9A9C", use: "Secondary text (white @ 55%).", dark: true },
-  { name: "border", hex: "#2A2A2A", use: "Subtle hairlines." },
-  { name: "card-2", hex: "#191919", use: "Raised / hover." },
-  { name: "card", hex: "#131313", use: "Panels, cards. No borders." },
-  { name: "background", hex: "#0D0D0D", use: "Page base." },
+  { name: "spotlight", hex: "#F2F2F2", use: "Primary text · the story on stage.", dark: true },
+  { name: "advisor", hex: "#9A9A9C", use: "Secondary text (white @ 55%) · the supporting voice.", dark: true },
+  { name: "runway", hex: "#2A2A2A", use: "Subtle hairlines." },
+  { name: "stage", hex: "#191919", use: "Raised / hover surfaces." },
+  { name: "backstage", hex: "#131313", use: "Panels, cards. No borders." },
+  { name: "garage", hex: "#0D0D0D", use: "Page base · where it all starts." },
 ];
 
 
@@ -59,8 +60,8 @@ export default function Home() {
             The Home of Founders, Builders, and Bold Ideas
           </h1>
           <p className="mt-7 max-w-xl text-lg text-surface/80">
-            The colors, type, gradient and components that keep every screen
-            unmistakably TechBBQ.
+            The colors, type, gradient and components that make every screen
+            read as TechBBQ.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
@@ -82,12 +83,37 @@ export default function Home() {
         title="What TechBBQ is"
         description="Everything in this guide exists to express one idea consistently. Start here before touching any asset."
       >
-        <div className="grid gap-5 md:grid-cols-3">
+        {/* the story — why fire, warmth and gathering run through everything */}
+        <div className="mb-5 rounded-2xl bg-card p-7 lg:p-9">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">The story</p>
+          <p className="mt-3 max-w-3xl text-lg leading-relaxed text-foreground">
+            TechBBQ started out as a small BBQ gathering for tech enthusiasts
+            and entrepreneurs back in 2013, in a park in Copenhagen. It has
+            since grown into the largest and most hyggelig event of its kind in
+            Scandinavia: an annual summit that connects tech and hygge, where
+            startups, investors, thought leaders and community players meet in
+            a cozy, vibrant atmosphere, topped off with a good old-fashioned
+            BBQ.
+          </p>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+            That origin is why the brand looks the way it does: the fire
+            gradient, the warmth, the gathering. Every asset should feel like
+            an invitation to the bonfire.
+          </p>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl bg-card p-7">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted">Mission</p>
             <p className="mt-3 text-lg leading-snug text-foreground">
-              Empowering founders and innovators to shape the future through
-              human agency and emerging technologies.
+              Joining efforts for Entrepreneurship.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-card p-7">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted">Vision</p>
+            <p className="mt-3 text-lg leading-snug text-foreground">
+              The Nordic startup ecosystem as a catalyst for innovation,
+              venture and technology.
             </p>
           </div>
           <div className="rounded-2xl bg-card p-7">
@@ -100,8 +126,8 @@ export default function Home() {
           <div className="rounded-2xl bg-card p-7">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted">Audience</p>
             <p className="mt-3 text-lg leading-snug text-foreground">
-              Founders, investors, builders, media and partners; one ecosystem,
-              all year long, not just two days in August.
+              Founders, investors, builders, media and partners. One ecosystem
+              that runs all year and peaks for two days in August.
             </p>
           </div>
         </div>
@@ -238,10 +264,10 @@ export default function Home() {
             </thead>
             <tbody className="font-mono text-xs">
               {[
-                { n: "red", hex: "#CE0F2E", rgb: "206 15 46", cmyk: "0 93 78 19" },
-                { n: "orange", hex: "#FA7000", rgb: "250 112 0", cmyk: "0 55 100 2" },
-                { n: "ink", hex: "#0D0D0D", rgb: "13 13 13", cmyk: "0 0 0 95" },
-                { n: "surface", hex: "#F2F2F2", rgb: "242 242 242", cmyk: "0 0 0 5" },
+                { n: "founder-red", hex: "#CE0F2E", rgb: "206 15 46", cmyk: "0 93 78 19" },
+                { n: "ignite", hex: "#FA7000", rgb: "250 112 0", cmyk: "0 55 100 2" },
+                { n: "garage", hex: "#0D0D0D", rgb: "13 13 13", cmyk: "0 0 0 95" },
+                { n: "spotlight", hex: "#F2F2F2", rgb: "242 242 242", cmyk: "0 0 0 5" },
               ].map((r) => (
                 <tr key={r.n} className="border-t border-border">
                   <td className="p-4 font-sans font-medium">{r.n}</td>
@@ -299,9 +325,9 @@ export default function Home() {
           <div className="border-t border-border pt-6">
             <p className="mb-1 font-mono text-xs text-muted">Body · Inter Regular · 16px</p>
             <p className="max-w-2xl text-base leading-relaxed text-surface/85">
-              Body copy is set in Inter for maximum readability. Every August,
-              founders, investors and builders gather in Copenhagen for two days of
-              talks, demos and serendipitous connections.
+              Body copy is set in Inter for readability. Every August, founders,
+              investors and builders gather in Copenhagen for two days of talks,
+              demos and new connections.
             </p>
           </div>
           <div>
@@ -452,9 +478,9 @@ export default function Home() {
 
         {/* live animated version — two big separate boxes */}
         <h3 className="mb-4 mt-10 text-sm font-semibold uppercase tracking-wider text-muted">In motion</h3>
-        <div className="space-y-5">
+        <div className="grid gap-5 md:grid-cols-2">
           <div>
-            <div className="relative h-svh w-full overflow-hidden rounded-2xl text-surface">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl text-surface">
               <OrbBackdrop fade={false} />
               <div className="relative flex h-full items-end p-7">
                 <p className="font-mono text-xs text-surface/70">
@@ -465,7 +491,7 @@ export default function Home() {
             <p className="mt-2 text-xs text-muted">Bold · heroes, covers, footers. The orbs drift and melt together where they overlap.</p>
           </div>
           <div>
-            <div className="relative h-svh w-full overflow-hidden rounded-2xl text-surface">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl text-surface">
               <OrbBackdrop subtle fade={false} />
               <div className="relative flex h-full items-end p-7">
                 <p className="font-mono text-xs text-surface/70">
@@ -481,6 +507,15 @@ export default function Home() {
           orbs with the exact brand gradient drift slowly and melt together
           where they overlap, just like the static set. Motion stops
           automatically for visitors who prefer reduced motion.
+        </p>
+
+        {/* background creator */}
+        <h3 className="mb-4 mt-10 text-sm font-semibold uppercase tracking-wider text-muted">Create your own</h3>
+        <BackgroundCreator />
+        <p className="mt-4 max-w-2xl text-sm text-muted">
+          Generate a unique on-brand background: shuffle the orbs until you like
+          the composition, pause the drift at the right moment, and save the
+          exact frame as a JPG.
         </p>
       </Section>
 
@@ -604,21 +639,27 @@ export default function Home() {
         <h3 className="mb-4 mt-2 text-sm font-semibold uppercase tracking-wider text-muted">Logos</h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { label: "Wordmark · White", base: "/brand/logo-white", note: "On dark backgrounds", png: true },
-            { label: "Wordmark · Red", base: "/brand/logo-red", note: "On light backgrounds", png: true },
-            { label: "Wordmark · Gradient", base: "/brand/logo-gradient", note: "Accent / hero use", png: true },
-            { label: "Wordmark · Black", base: "/brand/logo-black", note: "Mono, light backgrounds", png: false },
-            { label: "Icon · White", base: "/brand/icon-white", note: "Avatar, favicon, app icon", png: true },
-            { label: "Icon · Red", base: "/brand/icon-red", note: "Light surfaces", png: true },
-            { label: "Icon · Gradient", base: "/brand/icon-gradient", note: "Accent use", png: true },
+            { label: "Wordmark · White", base: "/brand/logo-white", note: "On dark backgrounds", png: true, thumbBg: "bg-card-2" },
+            { label: "Wordmark · Red", base: "/brand/logo-red", note: "On light backgrounds", png: true, thumbBg: "bg-surface" },
+            { label: "Wordmark · Gradient", base: "/brand/logo-gradient", note: "Accent / hero use", png: true, thumbBg: "bg-card-2" },
+            { label: "Wordmark · Black", base: "/brand/logo-black", note: "Mono, light backgrounds", png: false, thumbBg: "bg-surface" },
+            { label: "Icon · White", base: "/brand/icon-white", note: "Avatar, favicon, app icon", png: true, thumbBg: "bg-card-2" },
+            { label: "Icon · Red", base: "/brand/icon-red", note: "Light surfaces", png: true, thumbBg: "bg-surface" },
+            { label: "Icon · Gradient", base: "/brand/icon-gradient", note: "Accent use", png: true, thumbBg: "bg-card-2" },
           ].map((d) => (
             <div
               key={d.label}
               className="flex items-center justify-between gap-4 rounded-xl bg-card p-5"
             >
-              <span>
-                <span className="block text-sm font-medium">{d.label}</span>
-                <span className="mt-0.5 block text-xs text-muted">{d.note}</span>
+              <span className="flex min-w-0 items-center gap-3">
+                <span className={`flex size-12 shrink-0 items-center justify-center rounded-lg ${d.thumbBg}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`${d.base}.svg`} alt="" className="max-h-5 max-w-9" loading="lazy" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium">{d.label}</span>
+                  <span className="mt-0.5 block text-xs text-muted">{d.note}</span>
+                </span>
               </span>
               <span className="flex shrink-0 gap-2">
                 <a
@@ -645,15 +686,15 @@ export default function Home() {
         <h3 className="mb-4 mt-10 text-sm font-semibold uppercase tracking-wider text-muted">Backgrounds &amp; theme</h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { label: "Background · Landscape (JPG)", href: "/brand/backgrounds/bg-landscape-1.jpg", note: "1200×627 · bold, 4 variants in the kit" },
-            { label: "Background · Square (JPG)", href: "/brand/backgrounds/bg-square-1.jpg", note: "1080×1080 · bold, 4 variants in the kit" },
-            { label: "Background · Portrait (JPG)", href: "/brand/backgrounds/bg-portrait-1.jpg", note: "1080×1350 · bold, 4 variants in the kit" },
-            { label: "Gradient element · Orbs (PNG)", href: "/brand/backgrounds/element-orbs.png", note: "Loose glow element" },
-            { label: "Gradient element · Flow (PNG)", href: "/brand/backgrounds/element-flow.png", note: "Loose glow element" },
-            { label: "2026 Theme · White (SVG)", href: "/brand/theme/emerging-white.svg", note: "Emerging from Agency lockup" },
-            { label: "2026 Theme · Black (SVG)", href: "/brand/theme/emerging-black.svg", note: "For light backgrounds" },
-            { label: "Icon set (SVG)", href: "/brand/icons.svg", note: "Brand UI icon sheet" },
-            { label: "Line element (PNG)", href: "/brand/lines.png", note: "Decorative brand graphic" },
+            { label: "Background · Landscape (JPG)", href: "/brand/backgrounds/bg-landscape-1.jpg", note: "1200×627 · bold, 4 variants in the kit", cover: true },
+            { label: "Background · Square (JPG)", href: "/brand/backgrounds/bg-square-1.jpg", note: "1080×1080 · bold, 4 variants in the kit", cover: true },
+            { label: "Background · Portrait (JPG)", href: "/brand/backgrounds/bg-portrait-1.jpg", note: "1080×1350 · bold, 4 variants in the kit", cover: true },
+            { label: "Gradient element · Orbs (PNG)", href: "/brand/backgrounds/element-orbs.png", note: "Loose glow element", cover: true },
+            { label: "Gradient element · Flow (PNG)", href: "/brand/backgrounds/element-flow.png", note: "Loose glow element", cover: true },
+            { label: "2026 Theme · White (SVG)", href: "/brand/theme/emerging-white.svg", note: "Emerging from Agency lockup", thumbBg: "bg-card-2" },
+            { label: "2026 Theme · Black (SVG)", href: "/brand/theme/emerging-black.svg", note: "For light backgrounds", thumbBg: "bg-surface" },
+            { label: "Icon set (SVG)", href: "/brand/icons.svg", note: "Brand UI icon sheet", thumbBg: "bg-card-2" },
+            { label: "Line element (PNG)", href: "/brand/lines.png", note: "Decorative brand graphic", thumbBg: "bg-card-2" },
           ].map((d) => (
             <a
               key={d.label}
@@ -661,9 +702,20 @@ export default function Home() {
               download
               className="group flex items-center justify-between gap-4 rounded-xl bg-card p-5 transition-colors hover:bg-card-2"
             >
-              <span>
-                <span className="block text-sm font-medium">{d.label}</span>
-                <span className="mt-0.5 block text-xs text-muted">{d.note}</span>
+              <span className="flex min-w-0 items-center gap-3">
+                <span className={`flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg ${d.cover ? "" : d.thumbBg}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={d.href}
+                    alt=""
+                    className={d.cover ? "size-full object-cover" : "max-h-6 max-w-9"}
+                    loading="lazy"
+                  />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium">{d.label}</span>
+                  <span className="mt-0.5 block text-xs text-muted">{d.note}</span>
+                </span>
               </span>
               <Download className="size-4 shrink-0 text-muted transition-colors group-hover:text-surface" />
             </a>
@@ -673,8 +725,8 @@ export default function Home() {
         <h3 className="mb-4 mt-10 text-sm font-semibold uppercase tracking-wider text-muted">For developers</h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { label: "Design tokens (JSON)", href: "/brand/tokens.json", note: "Every color, radius and font value in this guide, machine-readable" },
-            { label: "Theme (CSS)", href: "/brand/theme.css", note: "Tailwind v4 @theme block; drop into any project to start on-brand" },
+            { label: "Design tokens (JSON)", href: "/brand/tokens.json", note: "Every color, radius and font value in this guide, machine-readable", icon: FileJson },
+            { label: "Theme (CSS)", href: "/brand/theme.css", note: "Tailwind v4 @theme block; drop into any project to start on-brand", icon: FileCode2 },
           ].map((d) => (
             <a
               key={d.label}
@@ -682,9 +734,14 @@ export default function Home() {
               download
               className="group flex items-center justify-between gap-4 rounded-xl bg-card p-5 transition-colors hover:bg-card-2"
             >
-              <span>
-                <span className="block text-sm font-medium">{d.label}</span>
-                <span className="mt-0.5 block text-xs text-muted">{d.note}</span>
+              <span className="flex min-w-0 items-center gap-3">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-card-2">
+                  <d.icon className="size-5 text-muted" strokeWidth={1.5} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium">{d.label}</span>
+                  <span className="mt-0.5 block text-xs text-muted">{d.note}</span>
+                </span>
               </span>
               <Download className="size-4 shrink-0 text-muted transition-colors group-hover:text-surface" />
             </a>

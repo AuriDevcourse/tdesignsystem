@@ -5,13 +5,15 @@
  */
 
 @theme inline {
-  /* Brand */
-  --color-red: #CE0F2E;          /* primary TechBBQ red */
-  --color-red-deep: #5E101A;     /* pressed/hover on red */
-  --color-red-orange: #FF2600;
-  --color-orange: #FA7000;
-  --color-orange-dark: #D74A01;
-  --color-amber: #FD9D04;
+  /* Brand — canonical token names (tokens.json) in comments.
+   * CSS utility names stay functional so class names read naturally
+   * (bg-red, text-ink); the brand name for each value is the one truth. */
+  --color-red: #CE0F2E;          /* founder-red — primary */
+  --color-red-deep: #5E101A;     /* grit — pressed/hover on red */
+  --color-red-orange: #FF2600;   /* launch — gradient mid-tone */
+  --color-orange: #FA7000;       /* ignite — gradient start */
+  --color-orange-dark: #D74A01;  /* ember — deep warm accent */
+  --color-amber: #FD9D04;        /* spark — highlight */
   --color-purple: #8A38F5;
 
   /* Status accents (from Home page) */
@@ -19,12 +21,12 @@
   --color-teal: #10C8A7;      /* teal — secondary accent */
 
   /* Neutrals */
-  --color-surface: #F2F2F2;      /* default light background */
+  --color-surface: #F2F2F2;      /* spotlight — default light background */
   --color-surface-alt: #F6F6F6;
   --color-surface-sunken: #ECECEC; /* slightly darker section/border tone */
-  --color-ink: #0D0D0D;          /* primary text */
-  --color-ink-900: #131313;
-  --color-ink-800: #191919;
+  --color-ink: #0D0D0D;          /* garage — primary text / dark base */
+  --color-ink-900: #131313;      /* backstage — panels, cards */
+  --color-ink-800: #191919;      /* stage — raised / hover */
   --color-gray-700: #444444;
   --color-gray-600: #5A5A5A;
   --color-gray-550: #6E6E6E;

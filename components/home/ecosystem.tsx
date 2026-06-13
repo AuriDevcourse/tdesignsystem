@@ -26,7 +26,7 @@ const TABS = [
     value: "community",
     label: "Community",
     title: "All year long",
-    body: "TechBBQ isn't just two days in September — it's meetups, programmes and connections that run through the whole year.",
+    body: "The summit lasts two days in August. The meetups, programmes and connections run through the whole year.",
   },
 ];
 

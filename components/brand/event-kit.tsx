@@ -1,4 +1,4 @@
-import { MapPin, ArrowRight, Check, QrCode } from "lucide-react";
+import { MapPin, Check, QrCode } from "lucide-react";
 
 /*
  * Built from the real 2026 assets:
@@ -71,8 +71,12 @@ function Rollup({
         </div>
         {/* partner card */}
         <div className="flex items-center justify-center gap-3 rounded-lg bg-black/75 p-3">
-          <span className="text-[10px] font-medium text-surface/80">partner logo</span>
-          <span className="text-[10px] font-medium text-surface/80">partner logo</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/partners/industriens-fond.svg"
+            alt="Industriens Fond"
+            className="h-3.5 w-auto"
+          />
         </div>
       </div>
     </div>
@@ -171,7 +175,7 @@ export function EventKit() {
               className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0.35)_45%,rgba(0,0,0,0)_80%)]"
             />
             <div className="relative flex h-full flex-col items-center justify-between p-6 text-center">
-              <div className="flex w-full flex-col items-center gap-4 pt-8">
+              <div className="flex w-full flex-col items-center gap-4 pt-14">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/brand/theme/emerging-white.svg"
@@ -183,17 +187,19 @@ export function EventKit() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/brand/logo-white.svg" alt="TechBBQ" className="h-5 w-auto" />
                 </span>
+              </div>
+              <div className="flex h-1/2 w-full flex-col items-center justify-end gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/brand/partners/industriens-fond.svg"
                   alt="Industriens Fond"
-                  className="mt-4 h-6 w-auto"
+                  className="h-6 w-auto"
                 />
-              </div>
-              <div className="flex h-2/5 w-full items-center justify-center rounded-lg border-2 border-dashed border-white/45 px-3">
-                <span className="text-sm uppercase tracking-[0.14em] text-white/70">
-                  Name sticker goes here
-                </span>
+                <div className="flex h-4/5 w-full items-center justify-center rounded-lg border-2 border-dashed border-white/45 px-3">
+                  <span className="text-sm uppercase tracking-[0.14em] text-white/70">
+                    Name sticker goes here
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -211,7 +217,7 @@ export function EventKit() {
               className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.7)_0%,rgba(0,0,0,0.4)_50%,rgba(0,0,0,0.55)_100%)]"
             />
             <div className="relative flex h-full flex-col items-center p-6 text-center text-surface">
-              <div className="flex w-full flex-col items-center gap-2 pt-2">
+              <div className="flex w-full flex-col items-center gap-2 pt-14">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/brand/theme/emerging-white.svg"
@@ -226,17 +232,17 @@ export function EventKit() {
               </div>
               <p className="mt-4 text-base font-semibold leading-tight">Download our event app</p>
               <p className="text-sm text-surface/85">Brella and get access to:</p>
-              <div className="mb-2 mt-4 flex w-full flex-1 items-end justify-center gap-4">
+              <div className="mb-2 mt-4 flex w-full flex-1 items-center justify-center gap-4">
                 <div className="flex flex-col items-center">
                   <p className="text-xs font-bold uppercase tracking-wide">Scan here</p>
-                  <span className="mt-2 flex size-56 items-center justify-center rounded-lg bg-surface p-2">
+                  <span className="mt-2 flex size-44 items-center justify-center rounded-lg bg-surface p-2">
                     <QrCode className="size-full text-ink" strokeWidth={1.5} aria-hidden />
                   </span>
                 </div>
-                <ul className="space-y-2 self-center text-left">
+                <ul className="space-y-2 text-left">
                   {["Event floor map", "Full stage program", "AI matchmaking", "Side events"].map((f) => (
-                    <li key={f} className="flex items-center gap-1.5 text-xs">
-                      <Check className="size-3.5 shrink-0 text-orange" strokeWidth={3} aria-hidden />
+                    <li key={f} className="flex items-center gap-1.5 text-sm">
+                      <Check className="size-4 shrink-0 text-orange" strokeWidth={3} aria-hidden />
                       {f}
                     </li>
                   ))}
@@ -288,26 +294,49 @@ export function EventKit() {
 
       {/* Signage / wayfinding */}
       <Tile label="Signage & wayfinding" span>
-        <div className="relative aspect-[21/6] overflow-hidden rounded-xl">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/brand/backgrounds/bg-landscape-4.jpg"
-            alt=""
-            className="absolute inset-0 size-full object-cover"
-          />
-          <div className="relative flex h-full flex-col justify-between p-6 text-surface">
-            <div className="flex items-center gap-2 text-sm font-medium text-surface/80">
-              <MapPin className="size-4" strokeWidth={1.5} /> Bella Center · Hall A
+        <div className="grid gap-5 md:grid-cols-[1.6fr_1fr]">
+          <div className="relative overflow-hidden rounded-xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/backgrounds/bg-landscape-1.jpg"
+              alt=""
+              className="absolute inset-0 size-full object-cover"
+            />
+            <div className="relative flex h-full min-h-44 flex-col justify-between p-6 text-surface">
+              <div className="flex items-center gap-2 text-sm font-medium text-surface/90">
+                <MapPin className="size-4" strokeWidth={1.5} /> Bella Center · Hall A
+              </div>
+              <div className="flex items-center gap-4">
+                <span className="font-heading text-5xl font-medium lg:text-6xl">This Way</span>
+                <svg
+                  viewBox="0 0 96 24"
+                  className="h-10 w-40 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path d="M2 12h88M80 4l10 8-10 8" />
+                </svg>
+              </div>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="font-heading text-3xl font-medium">Main Stage</span>
-              <ArrowRight className="size-8" strokeWidth={1.5} />
-            </div>
+          </div>
+          <div className="overflow-hidden rounded-xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/photos/photo-9.jpg"
+              alt="Bella Center Copenhagen entrance with the TechBBQ facade banner"
+              className="size-full min-h-44 object-cover"
+              loading="lazy"
+            />
           </div>
         </div>
         <p className="mt-3 text-sm text-muted">
           Directional signs: the subtle dark background, white wayfinding type,
-          thin directional arrows. Never plain default labels.
+          thin directional arrows. Never plain default labels. On site at Bella
+          Center, the brand scales up to the facade banner.
         </p>
       </Tile>
     </div>
